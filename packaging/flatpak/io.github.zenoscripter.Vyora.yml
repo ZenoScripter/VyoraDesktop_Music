@@ -1,0 +1,45 @@
+app-id: io.github.zenoscripter.Vyora
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: Vyora
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --own-name=org.mpris.MediaPlayer2.vyora
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --filesystem=xdg-music:ro
+  - --filesystem=xdg-run/discord-ipc-0
+modules:
+  - name: vyora
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/vyora/cargo
+        CARGO_NET_OFFLINE: 'true'
+    build-commands:
+      - cargo --offline fetch --locked --manifest-path Cargo.toml --verbose
+      - cargo --offline build --locked --release --workspace --verbose
+      - install -Dm755 target/release/Vyora /app/bin/Vyora
+      - install -Dm755 target/release/vyora-cli /app/bin/vyora-cli
+      - install -Dm644 io.github.zenoscripter.Vyora.desktop /app/share/applications/io.github.zenoscripter.Vyora.desktop
+      - install -Dm644 io.github.zenoscripter.Vyora.metainfo.xml /app/share/metainfo/io.github.zenoscripter.Vyora.metainfo.xml
+      - install -Dm644 assets/vyora_logo_512.png /app/share/icons/hicolor/512x512/apps/io.github.zenoscripter.Vyora.png
+      - install -Dm644 LICENSE /app/share/licenses/io.github.zenoscripter.Vyora/LICENSE
+      - install -Dm644 crates/vyora-core/src/playplay/data/NOTICE.md /app/share/licenses/io.github.zenoscripter.Vyora/PLAYPLAY_NOTICE.md
+    sources:
+      - type: git
+        url: https://github.com/ZenoScripter/Vyora.git
+        tag: v0.2.1
+      - cargo-sources.json
+      - type: file
+        path: io.github.zenoscripter.Vyora.desktop
+      - type: file
+        path: io.github.zenoscripter.Vyora.metainfo.xml

@@ -1,0 +1,95 @@
+name: vyora
+title: Vyora
+base: core24
+version: '0.2.1'
+summary: Independent Spotify client with Liquid Glass UI
+description: |
+  Vyora is an independent native Spotify client written in Rust with its
+  own playback engine, catalog, and Liquid Glass interface.
+
+  It supports browsing, search, library, playlists, queue/autoplay, lyrics,
+  a 12-band equalizer with effects, local files, MPRIS2 media controls, and
+  Discord Rich Presence.
+grade: stable
+confinement: strict
+license: MIT AND CC-BY-NC-SA-4.0
+website: https://github.com/ZenoScripter/Vyora
+source-code: https://github.com/ZenoScripter/Vyora
+issues: https://github.com/ZenoScripter/Vyora/issues
+platforms:
+  amd64:
+    build-on: [amd64]
+    build-for: [amd64]
+
+apps:
+  vyora:
+    command: bin/Vyora
+    extensions: [gnome]
+    common-id: io.github.zenoscripter.Vyora
+    desktop: usr/share/applications/io.github.zenoscripter.Vyora.desktop
+    plugs:
+      - network
+      - audio-playback
+      - home
+      - removable-media
+      - mpris
+  vyora-cli:
+    command: bin/vyora-cli
+    plugs:
+      - network
+      - home
+      - removable-media
+
+parts:
+  # The Rust plugin installs rustup as a snap and then does not find it.
+  rust-deps:
+    plugin: nil
+    build-packages:
+      - curl
+    override-build: |
+      curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
+        sh -s -- -y --profile minimal --default-toolchain stable
+  vyora:
+    after: [rust-deps]
+    plugin: rust
+    source: .
+    rust-channel: "none"
+    # Built with --locked.
+    rust-path:
+      - crates/vyora
+      - crates/vyora-cli
+    build-packages:
+      - build-essential
+      - pkg-config
+      - libasound2-dev
+      - libssl-dev
+      - libxkbcommon-dev
+      - libwayland-dev
+      - libx11-dev
+      - libvulkan-dev
+      - libzstd-dev
+      - zlib1g-dev
+    stage-packages:
+      - ca-certificates
+      - libasound2t64
+      - libssl3t64
+      - libxkbcommon0
+      - libwayland-client0
+      - libx11-6
+      - libvulkan1
+      - libzstd1
+      - zlib1g
+      - libgcc-s1
+    override-build: |
+      craftctl default
+      install -Dm644 packaging/linux/io.github.zenoscripter.Vyora.desktop \
+        "$CRAFT_PART_INSTALL/usr/share/applications/io.github.zenoscripter.Vyora.desktop"
+      install -Dm644 packaging/linux/io.github.zenoscripter.Vyora.metainfo.xml \
+        "$CRAFT_PART_INSTALL/usr/share/metainfo/io.github.zenoscripter.Vyora.metainfo.xml"
+      install -Dm644 assets/vyora_logo_512.png \
+        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/512x512/apps/io.github.zenoscripter.Vyora.png"
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/usr/share/doc/vyora/LICENSE"
+      if [ -f crates/vyora-core/src/playplay/data/NOTICE.md ]; then
+        install -Dm644 crates/vyora-core/src/playplay/data/NOTICE.md \
+          "$CRAFT_PART_INSTALL/usr/share/doc/vyora/PLAYPLAY_NOTICE.md"
+      fi

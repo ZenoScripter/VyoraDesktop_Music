@@ -1,0 +1,17 @@
+[package]
+name = "vyora-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "vyora-cli"
+path = "src/main.rs"
+
+[dependencies]
+vyora-core = { path = "../vyora-core" }
+vyora-proto = { path = "../vyora-proto" }
+vyora-audio = { path = "../vyora-audio" }
+vyora-player = { path = "../vyora-player" }
+serde_json.workspace = true
+tokio.workspace = true

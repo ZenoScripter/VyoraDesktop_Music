@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Vyora
+GenericName=Music Player
+Comment=Independent Spotify client
+Exec=Vyora
+Icon=io.github.zenoscripter.Vyora
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=music;spotify;player;streaming;
+StartupNotify=true
+StartupWMClass=io.github.zenoscripter.Vyora

@@ -1,0 +1,19 @@
+[package]
+name = "vyora-player"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+lab = ["vyora-audio/lab"]
+
+[dependencies]
+vyora-core = { path = "../vyora-core" }
+vyora-audio = { path = "../vyora-audio" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+# Its silent output, so tests of the whole player are not heard.
+vyora-audio = { path = "../vyora-audio", features = ["lab"] }
