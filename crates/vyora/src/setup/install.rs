@@ -16,7 +16,7 @@ use windows_registry::{Transaction, CURRENT_USER};
 const KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Vyora";
 /// Whether Setup created the folder. One that was there before stays after an uninstall.
 const OWN_FOLDER: &str = "CreatedFolder";
-const TRAILER: &[u8; 16] = b"Vyora.Setup.v1";
+const TRAILER: &[u8; 14] = b"Vyora.Setup.v1";
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 pub fn is_setup(file: &mut File) -> io::Result<bool> {
