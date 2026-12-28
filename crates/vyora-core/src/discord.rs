@@ -109,7 +109,7 @@ impl DiscordPresence {
 }
 
 /// Public application registered for Vyora's desktop Rich Presence.
-pub const DEFAULT_CLIENT_ID: &str = "1583970475883626640";
+pub const DEFAULT_CLIENT_ID: &str = "1587116358095737029";
 const GITHUB_URL: &str = "https://github.com/ZenoScripter/Vyora";
 const VYORA_LOGO: &str =
     "https://raw.githubusercontent.com/ZenoScripter/Vyora/5ccb0c341df56d99595b188a97925e73994fabb7/assets/vyora_logo_512.png";
