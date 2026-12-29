@@ -64,7 +64,7 @@ Vyora is not affiliated with Spotify AB. Playback, login, catalog, caching, and 
       <img src="docs/downloads/windows.svg" width="60" alt=""><br>
       <strong>Windows</strong><br>
       <sub>x64 · Setup</sub><br><br>
-      <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/Vyora-0.2.1-windows-x86_64-Setup.exe"><img src="docs/downloads/download.svg" width="154" alt="Download Vyora for Windows"></a>
+      <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/Vyora-0.2.2-windows-x86_64-Setup.exe"><img src="docs/downloads/download.svg" width="154" alt="Download Vyora for Windows"></a>
       <br><br>
       <a href="#windows-installation">How to install</a>
     </td>
@@ -73,7 +73,7 @@ Vyora is not affiliated with Spotify AB. Playback, login, catalog, caching, and 
       <img src="docs/downloads/macos.svg" width="60" alt=""><br>
       <strong>macOS</strong><br>
       <sub>Apple silicon &amp; Intel · 12+</sub><br><br>
-      <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/Vyora-0.2.1-macos-universal.dmg"><img src="docs/downloads/download.svg" width="154" alt="Download Vyora for macOS (DMG)"></a>
+      <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/Vyora-0.2.2-macos-universal.dmg"><img src="docs/downloads/download.svg" width="154" alt="Download Vyora for macOS (DMG)"></a>
       <br><br>
       <a href="MACOS.md#running-on-a-mac">First launch</a>
     </td>
@@ -82,20 +82,20 @@ Vyora is not affiliated with Spotify AB. Playback, login, catalog, caching, and 
       <img src="docs/downloads/linux.svg" width="60" alt=""><br>
       <strong>Linux</strong><br>
       <sub>x86_64 · glibc 2.39+</sub><br><br>
-      <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/vyora_0.2.1_amd64.deb"><b>Ubuntu / Debian</b> · DEB</a><br>
-      <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/vyora-0.2.1-1.x86_64.rpm"><b>Fedora</b> · RPM</a><br>
-      <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/vyora-0.2.1-1-x86_64.pkg.tar.zst"><b>Arch / Manjaro</b> · PKG</a><br>
-      <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/Vyora-0.2.1-x86_64.AppImage"><b>Other distros</b> · AppImage</a>
+      <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/vyora_0.2.2_amd64.deb"><b>Ubuntu / Debian</b> · DEB</a><br>
+      <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/vyora-0.2.2-1.x86_64.rpm"><b>Fedora</b> · RPM</a><br>
+      <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/vyora-0.2.2-1-x86_64.pkg.tar.zst"><b>Arch / Manjaro</b> · PKG</a><br>
+      <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/Vyora-0.2.2-x86_64.AppImage"><b>Other distros</b> · AppImage</a>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <a href="https://github.com/ZenoScripter/Vyora/releases/tag/v0.2.1">Vyora 0.2.1</a>
-  &nbsp;·&nbsp; <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/Vyora-0.2.1-windows-x86_64.exe">Windows portable</a>
-  &nbsp;·&nbsp; <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/Vyora-0.2.1-macos-universal.zip">macOS ZIP</a>
-  &nbsp;·&nbsp; <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/vyora-0.2.1-linux-x86_64.tar.gz">Linux tar.gz</a>
-  &nbsp;·&nbsp; <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/SHA256SUMS.txt">SHA-256 checksums</a>
+  <a href="https://github.com/ZenoScripter/Vyora/releases/tag/v0.2.2">Vyora 0.2.2</a>
+  &nbsp;·&nbsp; <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/Vyora-0.2.2-windows-x86_64.exe">Windows portable</a>
+  &nbsp;·&nbsp; <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/Vyora-0.2.2-macos-universal.zip">macOS ZIP</a>
+  &nbsp;·&nbsp; <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/vyora-0.2.2-linux-x86_64.tar.gz">Linux tar.gz</a>
+  &nbsp;·&nbsp; <a href="https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/SHA256SUMS.txt">SHA-256 checksums</a>
 </p>
 
 <details>
@@ -106,28 +106,28 @@ Choose one block. The packages add Vyora to your application menu. AppImage runs
 **Ubuntu 24.04+ / Debian 13+**
 
 ```sh
-curl -fLO https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/vyora_0.2.1_amd64.deb &&
-sudo apt install ./vyora_0.2.1_amd64.deb
+curl -fLO https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/vyora_0.2.2_amd64.deb &&
+sudo apt install ./vyora_0.2.2_amd64.deb
 ```
 
 **Fedora**
 
 ```sh
-curl -fLO https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/vyora-0.2.1-1.x86_64.rpm &&
-sudo dnf install ./vyora-0.2.1-1.x86_64.rpm
+curl -fLO https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/vyora-0.2.2-1.x86_64.rpm &&
+sudo dnf install ./vyora-0.2.2-1.x86_64.rpm
 ```
 
 **Arch Linux / Manjaro**
 
 ```sh
-curl -fLO https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/vyora-0.2.1-1-x86_64.pkg.tar.zst &&
-sudo pacman -U ./vyora-0.2.1-1-x86_64.pkg.tar.zst
+curl -fLO https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/vyora-0.2.2-1-x86_64.pkg.tar.zst &&
+sudo pacman -U ./vyora-0.2.2-1-x86_64.pkg.tar.zst
 ```
 
 **AppImage** · No root access required
 
 ```sh
-curl -fLo Vyora.AppImage https://github.com/ZenoScripter/Vyora/releases/download/v0.2.1/Vyora-0.2.1-x86_64.AppImage &&
+curl -fLo Vyora.AppImage https://github.com/ZenoScripter/Vyora/releases/download/v0.2.2/Vyora-0.2.2-x86_64.AppImage &&
 chmod +x Vyora.AppImage &&
 ./Vyora.AppImage
 ```
