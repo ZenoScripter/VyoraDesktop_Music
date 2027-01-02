@@ -69,7 +69,7 @@ pub struct Look {
 }
 impl Default for Look {
     fn default() -> Self {
-        Self { blur: 28., tint: 0.22, light: 54., radius: 20., gap: 12., side: 304., row: 48., card: 155., space: 18. }
+        Self { blur: 28., tint: 0.17, light: 54., radius: 20., gap: 12., side: 304., row: 48., card: 155., space: 18. }
     }
 }
 impl Look {
@@ -78,7 +78,7 @@ impl Look {
         match skin {
             Skin::Glass => Self::default(),
             Skin::Spotify => Self { radius: 8., gap: 8., side: 320., row: 50., space: 20., ..Self::default() },
-            Skin::Apple => Self { radius: 18., gap: 10., side: 276., row: 52., card: 184., space: 21., blur: 32., ..Self::default() },
+            Skin::Apple => Self { radius: 18., gap: 10., side: 276., row: 52., card: 184., space: 21., blur: 32., tint: 0.22, ..Self::default() },
         }
     }
     /// With the sizes that the listener changed.
@@ -161,6 +161,23 @@ pub fn background_bleed(ctx: &mut Context, g: ImageId, c: Color, bleed: f32) {
             UV,
             glow_col,
         );
+        // Liquid glass needs something colorful to bend: two more soft lights low in the window.
+        if bleed == 0. && theme.bg_glow.is_none() && !css::apple() && !css::spotify() {
+            p.image(
+                Rect::from_center_size(vec2(w * 0.10, h * 0.92), vec2(w * 1.2, h * 1.1)),
+                0.,
+                g,
+                UV,
+                Color::hex(0x4f7dff).fade(0.20),
+            );
+            p.image(
+                Rect::from_center_size(vec2(w * 0.95, h * 0.78), vec2(w * 1.0, h * 1.0)),
+                0.,
+                g,
+                UV,
+                Color::hex(0xff5fa8).fade(0.16),
+            );
+        }
     }
 }
 pub fn welcome_panel(id: impl Hash, screen: Rect, t: f32, offset: f32) -> Panel {
@@ -2054,8 +2071,8 @@ impl Art {
                 p.gradient(
                     s,
                     0.,
-                    Color::hex(0x080714).fade(0.48 * wall_alpha * ov),
-                    Color::hex(0x080714).fade(0.75 * wall_alpha * ov),
+                    Color::hex(0x080714).fade(0.34 * wall_alpha * ov),
+                    Color::hex(0x080714).fade(0.60 * wall_alpha * ov),
                     vec2(-0.14, 1.),
                 );
                 drop(p);
